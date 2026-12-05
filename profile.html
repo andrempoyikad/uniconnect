@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon profil — UniConnect</title>
+  <meta name="description" content="Profil étudiant UniConnect : publications, photos et informations.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="app-page" data-requires-auth>
+  <a class="skip-link" href="#profileMain">Aller au profil</a>
+
+  <!-- ======================= Barre supérieure ======================= -->
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <button class="icon-btn menu-toggle" type="button" data-toggle-sidebar="#appSidebar" aria-controls="appSidebar" aria-expanded="false" aria-label="Ouvrir le menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="brand-logo" href="dashboard.html" aria-label="UniConnect — fil d'actualité">
+        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+      </a>
+
+      <nav class="app-topbar-nav" aria-label="Navigation principale">
+        <a href="dashboard.html">Accueil</a>
+        <a href="discover.html">Recherche</a>
+      </nav>
+
+      <div class="app-topbar-actions">
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notificationsToggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ouvrir les notifications">
+            <i class="bi bi-bell"></i>
+            <span class="badge-dot" data-notifications-count hidden>0</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notifications-menu" aria-labelledby="notificationsToggle">
+            <div class="dropdown-header">
+              <span>Notifications <span class="badge-soft ms-1" data-unread-label>0 non lue</span></span>
+              <button type="button" class="btn-link-uc" data-mark-all-read>Tout marquer comme lu</button>
+            </div>
+            <div class="notifications-list" data-notifications-list></div>
+            <div class="dropdown-footer"><a href="#parametres" class="fs-sm fw-semibold" data-open-modal="settings">Gérer mes notifications</a></div>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-menu-btn" type="button" id="userMenuToggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <span data-current-avatar class="avatar avatar-sm avatar-fallback" aria-hidden="true"></span>
+            <span class="user-name" data-current-name></span>
+            <i class="bi bi-chevron-down chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuToggle">
+            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Mon profil</a></li>
+            <li><a class="dropdown-item" href="discover.html"><i class="bi bi-compass"></i> Découvrir des étudiants</a></li>
+            <li><button type="button" class="dropdown-item" data-open-modal="settings"><i class="bi bi-gear"></i> Paramètres</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li data-staff-only hidden><a class="dropdown-item" href="admin.html"><i class="bi bi-shield-lock"></i> Espace administrateur</a></li>
+            <li><button type="button" class="dropdown-item danger" data-logout><i class="bi bi-box-arrow-right"></i> Déconnexion</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell app-shell-profile" id="main">
+    <!-- ======================= Colonne gauche : navigation ======================= -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Menu latéral">
+      <button type="button" class="icon-btn sm sidebar-close" data-close-sidebar aria-label="Fermer le menu"><i class="bi bi-x-lg"></i></button>
+
+      <div class="sidebar-profile">
+        <span data-current-avatar class="avatar avatar-lg avatar-ring avatar-fallback" aria-hidden="true"></span>
+        <h2 data-current-fullname></h2>
+        <p data-current-role></p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation du compte">
+        <ul>
+          <li><a href="dashboard.html"><i class="bi bi-house-door"></i> Fil d'actualité</a></li>
+          <li><a href="profile.html" class="active" aria-current="page"><i class="bi bi-person"></i> Mon profil</a></li>
+          <li><a href="discover.html#abonnements"><i class="bi bi-people"></i> Mes abonnements <span class="badge-soft" data-following-count hidden>0</span></a></li>
+          <li><a href="#messages" data-open-modal="messages"><i class="bi bi-envelope"></i> Messages</a></li>
+          <li><a href="#notifications" data-open-notifications><i class="bi bi-bell"></i> Notifications <span class="badge-soft" data-notifications-count hidden>0</span></a></li>
+          <li class="sidebar-sep" role="separator"></li>
+          <li><a href="#parametres" data-open-modal="settings"><i class="bi bi-gear"></i> Paramètres</a></li>
+          <li><button type="button" class="danger" data-logout><i class="bi bi-box-arrow-right"></i> Déconnexion</button></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>Complétez votre profil</h3>
+        <p data-completion-label>0 % complété</p>
+        <div class="progress-uc"><div class="progress-uc-bar" data-profile-completion role="progressbar" aria-label="Complétion du profil" aria-valuemin="0" aria-valuemax="100"></div></div>
+        <button type="button" class="btn btn-soft btn-sm w-100 mt-3" data-edit-profile data-own-only><i class="bi bi-pencil"></i> Modifier mon profil</button>
+      </div>
+    </aside>
+
+    <!-- ======================= Contenu principal ======================= -->
+    <main class="app-main" id="profileMain">
+      <!-- En-tête du profil -->
+      <section class="uc-card profile-header" aria-labelledby="profileName">
+        <div class="profile-cover">
+          <img data-profile-cover src="data:," alt="Photo de couverture du profil" hidden>
+          <button type="button" class="icon-btn white cover-camera" data-edit-profile data-own-only hidden aria-label="Modifier la photo de couverture"><i class="bi bi-camera"></i></button>
+        </div>
+        <div class="profile-identity">
+          <div class="profile-avatar" data-profile-avatar></div>
+          <div class="profile-info">
+            <h1 id="profileName"><span data-profile-fullname></span> <span data-profile-verified></span></h1>
+            <p class="profile-username" data-profile-username></p>
+            <p class="profile-meta"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-profile-meta></span></p>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="btn btn-brand" data-edit-profile data-own-only><i class="bi bi-pencil"></i> Modifier le profil</button>
+            <button type="button" class="btn btn-brand" data-follow-user data-other-only hidden aria-pressed="false"><i class="bi bi-person-plus"></i> Suivre</button>
+            <button type="button" class="btn btn-outline-brand" data-message-user data-other-only hidden><i class="bi bi-chat-dots"></i> Message</button>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-report-user data-other-only hidden title="Signaler ce profil" aria-label="Signaler ce profil"><i class="bi bi-flag"></i></button>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div><strong data-profile-posts>—</strong><span>Publications</span></div>
+          <div><strong data-profile-followers>—</strong><span>Abonnés</span></div>
+          <div><strong data-profile-following>—</strong><span>Abonnements</span></div>
+        </div>
+        <p class="profile-bio" data-profile-bio></p>
+      </section>
+
+      <!-- Onglets -->
+      <nav class="uc-card profile-tabs" role="tablist" aria-label="Sections du profil">
+        <button type="button" class="profile-tab active" role="tab" id="tabBtnPosts" aria-controls="panelPosts" aria-selected="true" data-profile-tab="posts"><i class="bi bi-grid-3x3-gap"></i> Publications <span class="badge-soft" data-profile-posts-badge>0</span></button>
+        <button type="button" class="profile-tab" role="tab" id="tabBtnPhotos" aria-controls="panelPhotos" aria-selected="false" data-profile-tab="photos"><i class="bi bi-images"></i> Photos</button>
+        <button type="button" class="profile-tab" role="tab" id="tabBtnAbout" aria-controls="panelAbout" aria-selected="false" data-profile-tab="about"><i class="bi bi-person-lines-fill"></i> À propos</button>
+      </nav>
+
+      <!-- Onglet Publications -->
+      <section class="tab-panel" id="panelPosts" role="tabpanel" aria-labelledby="tabBtnPosts" data-tab-panel="posts">
+        <form class="uc-card composer" id="profileComposer" data-own-only aria-label="Créer une publication">
+          <div class="composer-top">
+            <span data-current-avatar class="avatar avatar-md avatar-fallback" aria-hidden="true"></span>
+            <textarea class="composer-input" name="postText" rows="2" maxlength="1000" placeholder="Partager quelque chose…" aria-label="Votre publication"></textarea>
+          </div>
+          <div class="composer-preview" data-composer-preview hidden></div>
+          <div class="composer-actions">
+            <div class="composer-tools">
+              <label class="tool-btn" for="profilePostImage"><i class="bi bi-image"></i> Image<input type="file" id="profilePostImage" name="postImage" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+            </div>
+            <button type="submit" class="btn btn-brand" disabled><i class="bi bi-send"></i> Publier</button>
+          </div>
+        </form>
+        <div data-profile-posts-list aria-live="polite"></div>
+        <div class="text-center mt-3" data-profile-more-wrap hidden>
+          <button type="button" class="btn btn-outline-brand" data-profile-more>Charger plus de publications</button>
+        </div>
+      </section>
+
+      <!-- Onglet Photos -->
+      <section class="tab-panel" id="panelPhotos" role="tabpanel" aria-labelledby="tabBtnPhotos" data-tab-panel="photos" hidden>
+        <div class="photos-grid" data-profile-photos></div>
+        <div class="uc-card empty-state" data-photos-empty hidden>
+          <div class="empty-state-icon"><i class="bi bi-images"></i></div>
+          <h3>Aucune photo pour le moment</h3>
+          <p>Les images publiées apparaîtront ici.</p>
+        </div>
+      </section>
+
+      <!-- Onglet À propos -->
+      <section class="tab-panel" id="panelAbout" role="tabpanel" aria-labelledby="tabBtnAbout" data-tab-panel="about" hidden>
+        <div class="uc-card about-card">
+          <h2>Informations</h2>
+          <dl class="mb-0">
+            <div class="about-row"><dt><i class="bi bi-building"></i> Université</dt><dd data-about-university></dd></div>
+            <div class="about-row"><dt><i class="bi bi-journal-bookmark"></i> Faculté / Filière</dt><dd data-about-faculty></dd></div>
+            <div class="about-row"><dt><i class="bi bi-calendar3"></i> Année d'étude</dt><dd data-about-year></dd></div>
+            <div class="about-row" data-own-row><dt><i class="bi bi-envelope"></i> E-mail</dt><dd data-about-email></dd></div>
+            <div class="about-row"><dt><i class="bi bi-calendar-check"></i> Membre depuis</dt><dd data-about-joined></dd></div>
+          </dl>
+        </div>
+        <div class="uc-card about-card">
+          <h2>Biographie</h2>
+          <p class="mb-0" data-about-bio></p>
+        </div>
+        <div class="uc-card about-card">
+          <h2>Compétences et centres d'intérêt</h2>
+          <div class="skill-chips" data-about-skills></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== Modale : modifier le profil ==================== -->
+  <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="editProfileForm" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="editProfileTitle"><i class="bi bi-pencil-square me-2 text-brand"></i>Modifier le profil</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body">
+            <div class="avatar-upload">
+              <img data-edit-avatar class="avatar avatar-lg" src="data:," alt="Aperçu de la photo de profil" hidden>
+              <div>
+                <label class="btn btn-outline-brand btn-sm" for="editAvatarInput"><i class="bi bi-camera"></i> Changer la photo<input type="file" id="editAvatarInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden></label>
+                <p class="input-hint">JPG, PNG, WebP ou GIF.</p>
+              </div>
+            </div>
+
+            <img class="cover-upload-preview" data-edit-cover src="data:," alt="Aperçu de la photo de couverture" hidden>
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <label class="btn btn-outline-brand btn-sm mb-0" for="editCoverInput"><i class="bi bi-image"></i> Changer la couverture<input type="file" id="editCoverInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden></label>
+              <span class="input-hint mb-0">Format panoramique recommandé (1600 × 500 px)</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="editFirstName">Prénom</label>
+                <input class="form-control" type="text" id="editFirstName" name="firstName" required maxlength="60" data-label="Prénom">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="editLastName">Nom</label>
+                <input class="form-control" type="text" id="editLastName" name="lastName" required maxlength="60" data-label="Nom">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="editUsername">Nom d'utilisateur</label>
+                <div class="icon-field">
+                  <i class="bi bi-at icon-field-icon"></i>
+                  <input class="form-control" type="text" id="editUsername" name="username" required pattern="[a-z0-9._]{3,30}" data-pattern-message="Lettres minuscules, chiffres, points et tirets bas uniquement (3 à 30 caractères)." data-label="Nom d'utilisateur">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="editYear">Année d'étude</label>
+                <select class="form-select" id="editYear" name="year" data-label="Année d'étude">
+                  <option value="">Non renseignée</option>
+                  <option value="1re année">1re année</option>
+                  <option value="2e année">2e année</option>
+                  <option value="3e année">3e année</option>
+                  <option value="4e année">4e année</option>
+                  <option value="5e année">5e année</option>
+                  <option value="Master">Master</option>
+                  <option value="Doctorat">Doctorat</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="editUniversity">Université</label>
+                <input class="form-control" type="text" id="editUniversity" name="university" list="universityOptions" maxlength="120" autocomplete="off" placeholder="Choisissez ou saisissez" data-label="Université">
+                <datalist id="universityOptions"></datalist>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="editFaculty">Faculté / Filière</label>
+                <input class="form-control" type="text" id="editFaculty" name="faculty" list="facultyOptions" maxlength="120" autocomplete="off" placeholder="Choisissez ou saisissez" data-label="Filière">
+                <datalist id="facultyOptions"></datalist>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="editBio">Biographie</label>
+                <textarea class="form-control" id="editBio" name="bio" rows="3" maxlength="300" data-label="Biographie"></textarea>
+                <p class="input-hint"><span data-bio-count>0</span>/300 caractères</p>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="editSkills">Compétences et centres d'intérêt</label>
+                <input class="form-control" type="text" id="editSkills" name="skills" maxlength="600" placeholder="Ex. : PHP, Basket-ball, Photographie" data-label="Compétences">
+                <p class="input-hint">Séparez les éléments par des virgules (15 maximum).</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-brand"><i class="bi bi-check2"></i> Enregistrer les modifications</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/profile.js"></script>
+</body>
+</html>

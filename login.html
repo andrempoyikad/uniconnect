@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — UniConnect</title>
+  <meta name="description" content="Connectez-vous à votre communauté étudiante sur UniConnect.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#loginForm">Aller au formulaire</a>
+
+  <main class="auth-layout">
+    <!-- ======================= Colonne visuelle ======================= -->
+    <section class="auth-visual" aria-label="Présentation d'UniConnect">
+      <div class="auth-visual-inner">
+        <a class="brand-logo" href="index.html" aria-label="UniConnect — accueil">
+          <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+        </a>
+        <div class="auth-visual-content">
+          <h2 id="authVisualTitle">Connectez-vous à votre communauté étudiante</h2>
+          <p id="authVisualText">Retrouvez vos camarades, vos publications et vos conversations au même endroit.</p>
+          <img src="assets/images/illustrations/login-illustration.jpg" width="1024" height="576" alt="Étudiants assis côte à côte avec leurs ordinateurs portables">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Colonne formulaire ======================= -->
+    <section class="auth-form-side">
+      <div class="auth-form-wrapper">
+        <a class="brand-logo auth-mobile-brand" href="index.html" aria-label="UniConnect — accueil">
+          <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+        </a>
+
+        <div class="auth-card">
+          <h1 id="loginTitle">Connexion</h1>
+          <p class="auth-card-subtitle" id="loginSubtitle">Content de vous revoir ! Entrez vos identifiants.</p>
+
+          <div class="alert alert-danger-uc d-none mb-3" data-login-error role="alert">
+            <i class="bi bi-x-circle-fill"></i><span></span>
+          </div>
+
+          <!-- novalidate : validation côté navigateur (auth.js) puis vérification par l'API Node.js. -->
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Email</label>
+              <div class="icon-field">
+                <i class="bi bi-envelope icon-field-icon"></i>
+                <input class="form-control" type="email" id="loginEmail" name="email" placeholder="vous@universite.cd" autocomplete="email" required data-label="Adresse e-mail">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="loginPassword">Mot de passe</label>
+              <div class="icon-field has-toggle">
+                <i class="bi bi-lock icon-field-icon"></i>
+                <input class="form-control" type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required data-label="Mot de passe">
+                <button type="button" class="toggle-password" data-toggle-password="#loginPassword" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 gap-2 flex-wrap">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                <label class="form-check-label" for="remember">Se souvenir de moi</label>
+              </div>
+              <a href="#" class="fw-semibold fs-sm" data-login-forgot data-bs-toggle="modal" data-bs-target="#forgotModal">Mot de passe oublié ?</a>
+            </div>
+
+            <button class="btn btn-brand w-100 btn-lg" type="submit" data-submit-button><i class="bi bi-box-arrow-in-right"></i> Se connecter</button>
+          </form>
+
+          <p class="auth-alt-link" data-login-register-link>Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
+          <p class="auth-alt-link" data-login-admin-link>Administrateur ? <a href="login.html?admin=1">Connexion à l'espace admin</a></p>
+          <p class="auth-alt-link d-none" data-login-admin-back><a href="login.html">Retour à la connexion étudiante</a></p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Modale : mot de passe oublié ==================== -->
+  <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="forgotTitle">Réinitialiser le mot de passe</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger-uc d-none mb-3" data-forgot-error role="alert"><i class="bi bi-x-circle-fill"></i><span></span></div>
+          <form id="forgotForm" novalidate>
+            <p class="fs-sm text-muted-uc">Indiquez l'adresse e-mail associée à votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+            <label class="form-label" for="forgotEmail">Adresse e-mail</label>
+            <div class="icon-field">
+              <i class="bi bi-envelope icon-field-icon"></i>
+              <input class="form-control" type="email" id="forgotEmail" name="email" placeholder="vous@universite.cd" autocomplete="email" required data-label="Adresse e-mail">
+            </div>
+          </form>
+          <div id="forgotSuccess" class="alert alert-success-uc d-none" role="status">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Si un compte existe pour cette adresse, un e-mail de réinitialisation vient de vous être envoyé.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" form="forgotForm" class="btn btn-brand" data-forgot-submit><i class="bi bi-send"></i> Envoyer le lien</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

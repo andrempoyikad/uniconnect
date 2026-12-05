@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer un compte — UniConnect</title>
+  <meta name="description" content="Rejoignez UniConnect, le réseau social universitaire. Créez votre compte en quelques clics.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#registerForm">Aller au formulaire</a>
+
+  <main class="auth-layout">
+    <!-- ======================= Colonne visuelle ======================= -->
+    <section class="auth-visual" aria-label="Présentation d'UniConnect">
+      <div class="auth-visual-inner">
+        <a class="brand-logo" href="index.html" aria-label="UniConnect — accueil">
+          <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+        </a>
+        <div class="auth-visual-content">
+          <img src="assets/images/illustrations/register-illustration.jpg" width="1024" height="576" alt="Étudiants travaillant ensemble autour d'un chapeau de graduation">
+          <h2>Rejoignez UniConnect</h2>
+          <p>Créez votre compte en quelques clics</p>
+          <ul class="auth-feature-list">
+            <li><i class="bi bi-check-circle-fill"></i> Publiez et partagez avec vos camarades</li>
+            <li><i class="bi bi-check-circle-fill"></i> Trouvez des étudiants de votre université</li>
+            <li><i class="bi bi-check-circle-fill"></i> Gratuit et réservé aux étudiants</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Colonne formulaire ======================= -->
+    <section class="auth-form-side">
+      <div class="auth-form-wrapper">
+        <div class="auth-topbar">
+          <span>Déjà membre ?</span>
+          <a class="btn btn-brand" href="login.html">Se connecter</a>
+        </div>
+        <a class="brand-logo auth-mobile-brand" href="index.html" aria-label="UniConnect — accueil">
+          <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+        </a>
+        <div class="auth-topbar-mobile">
+          <span>Déjà membre ?</span>
+          <a class="btn btn-brand btn-sm" href="login.html">Se connecter</a>
+        </div>
+
+        <div class="auth-card">
+          <h1>Créer un compte</h1>
+          <p class="auth-card-subtitle">Rejoignez votre communauté universitaire</p>
+
+          <div id="registerSuccess" class="alert alert-success-uc d-none mb-3" role="alert">
+            <i class="bi bi-check-circle-fill"></i><span>Compte créé avec succès !</span>
+          </div>
+          <div class="alert alert-danger-uc d-none mb-3" data-register-error role="alert">
+            <i class="bi bi-x-circle-fill"></i><span></span>
+          </div>
+
+          <!-- novalidate : validation côté navigateur (auth.js) puis vérification par l'API Node.js (jeton CSRF). -->
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="fullName">Nom complet</label>
+              <div class="icon-field">
+                <i class="bi bi-person icon-field-icon"></i>
+                <input class="form-control" type="text" id="fullName" name="fullName" placeholder="Prénom et nom" autocomplete="name" required minlength="3" pattern="\S+\s+\S+.*" data-pattern-message="Indiquez votre prénom et votre nom (séparés par un espace)." data-label="Nom complet">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="email">Adresse e-mail</label>
+              <div class="icon-field">
+                <i class="bi bi-envelope icon-field-icon"></i>
+                <input class="form-control" type="email" id="email" name="email" placeholder="vous@universite.cd" autocomplete="email" required data-label="Adresse e-mail">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="password">Mot de passe</label>
+              <div class="icon-field has-toggle">
+                <i class="bi bi-lock icon-field-icon"></i>
+                <input class="form-control" type="password" id="password" name="password" placeholder="8 caractères min., lettres et chiffres" autocomplete="new-password" required minlength="8" pattern="(?=.*\p{L})(?=.*\d).{8,72}" data-pattern-message="Au moins 8 caractères, dont une lettre et un chiffre." data-label="Mot de passe" aria-describedby="passwordStrength">
+                <button type="button" class="toggle-password" data-toggle-password="#password" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="password-strength" id="passwordStrength" role="progressbar" aria-label="Robustesse du mot de passe" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                <div class="password-strength-bar" data-strength-bar></div>
+              </div>
+              <div class="password-strength-label" data-strength-label aria-live="polite"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
+              <div class="icon-field has-toggle">
+                <i class="bi bi-lock-fill icon-field-icon"></i>
+                <input class="form-control" type="password" id="confirmPassword" name="confirmPassword" placeholder="Répétez votre mot de passe" autocomplete="new-password" required data-match="#password" data-match-message="Les mots de passe ne correspondent pas." data-label="Confirmation du mot de passe">
+                <button type="button" class="toggle-password" data-toggle-password="#confirmPassword" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="terms" name="terms" required data-required-message="Vous devez accepter les conditions d'utilisation pour créer un compte.">
+              <label class="form-check-label" for="terms">J'accepte les <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Conditions d'utilisation</a></label>
+            </div>
+
+            <button class="btn btn-brand w-100 btn-lg" type="submit" data-submit-button><i class="bi bi-person-plus"></i> S'inscrire</button>
+          </form>
+
+          <p class="auth-legal">En vous inscrivant, vous acceptez nos <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Conditions d'utilisation</a>.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Modale : conditions ==================== -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="termsTitle">Conditions d'utilisation</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <h3 class="h6 mt-3">1. Objet</h3>
+          <p class="fs-sm">UniConnect est un réseau social réservé aux étudiants inscrits dans un établissement d'enseignement supérieur. En créant un compte, vous déclarez être étudiant.</p>
+          <h3 class="h6 mt-3">2. Contenus</h3>
+          <p class="fs-sm">Vous restez propriétaire de vos publications. Vous vous engagez à ne pas publier de contenu illégal, haineux ou portant atteinte à autrui. L'équipe de modération peut masquer tout contenu contrevenant.</p>
+          <h3 class="h6 mt-3">3. Données personnelles</h3>
+          <p class="fs-sm">Vos informations (nom, université, filière) sont visibles par les autres membres afin de faciliter les rencontres. Vous pouvez les modifier à tout moment et choisir, dans vos paramètres, de masquer votre université ou de rendre votre compte privé. Vos mots de passe sont stockés sous forme chiffrée (hachage) et ne sont jamais lisibles.</p>
+          <h3 class="h6 mt-3">4. Responsabilité</h3>
+          <p class="fs-sm">Chaque membre est responsable des contenus qu'il publie. Les comptes peuvent être soumis à la validation d'un administrateur, et tout compte ne respectant pas ces conditions peut être suspendu.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">Fermer</button>
+          <button type="button" class="btn btn-brand" id="acceptTerms" data-bs-dismiss="modal">J'accepte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

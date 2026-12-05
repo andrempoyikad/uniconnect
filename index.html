@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniConnect — Les étudiants connectés, les idées partagées</title>
+  <meta name="description" content="UniConnect, le réseau social des étudiants : publiez, échangez, découvrez d'autres étudiants et construisez votre communauté universitaire.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="public-page">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- ======================= Barre de navigation ======================= -->
+  <header class="navbar-public">
+    <nav class="container navbar-public-inner" aria-label="Navigation principale">
+      <a class="brand-logo" href="index.html" aria-label="UniConnect — accueil">
+        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+      </a>
+      <button class="icon-btn d-lg-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse d-lg-flex flex-lg-grow-1 justify-content-lg-end align-items-lg-center gap-lg-4" id="publicNav">
+        <ul class="navbar-public-links">
+          <li><a href="#accueil" class="active" aria-current="page">Accueil</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="navbar-public-actions" data-guest-only>
+          <a class="btn btn-outline-brand" href="login.html">Se connecter</a>
+          <a class="btn btn-brand" href="register.html">S'inscrire</a>
+        </div>
+        <div class="navbar-public-actions" data-auth-only hidden>
+          <a class="btn btn-brand" href="dashboard.html"><i class="bi bi-house-door"></i> Mon fil d'actualité</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============================ Hero ============================ -->
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-xl-5">
+          <div class="col-lg-5">
+            <h1 class="hero-title">Uni<span>Connect</span></h1>
+            <p class="hero-subtitle">Les étudiants connectés,<br>les idées partagées.</p>
+            <p class="hero-text">Rejoignez notre communauté universitaire pour échanger, partager et grandir ensemble !</p>
+            <div class="hero-actions">
+              <a class="btn btn-brand btn-lg" href="register.html">Créer un compte <i class="bi bi-arrow-right"></i></a>
+              <a class="btn btn-outline-brand btn-lg" href="#fonctionnalites">En savoir plus</a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="hero-visual">
+              <img class="hero-image" src="assets/images/home/hackathon.jpg" width="1408" height="768" alt="Des étudiants collaborent autour de leurs ordinateurs pendant un atelier universitaire" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Fonctionnalités ======================== -->
+    <section id="fonctionnalites" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Fonctionnalités</span>
+          <h2 class="section-title">Tout ce qu'il faut pour vivre votre vie étudiante</h2>
+          <p class="section-text">UniConnect réunit les étudiants de toutes les facultés autour d'un espace simple, bienveillant et pensé pour l'université.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <article class="uc-card feature-card">
+              <div class="feature-icon"><i class="bi bi-chat-square-text"></i></div>
+              <h3>Partager des publications</h3>
+              <p>Publiez vos actualités, vos photos et vos réussites. Commentez et réagissez aux publications de vos camarades.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="uc-card feature-card">
+              <div class="feature-icon"><i class="bi bi-people"></i></div>
+              <h3>Échanger avec les étudiants</h3>
+              <p>Discutez en privé, rejoignez des groupes de révision et posez vos questions à ceux qui ont la réponse.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="uc-card feature-card">
+              <div class="feature-icon"><i class="bi bi-compass"></i></div>
+              <h3>Découvrir de nouvelles personnes</h3>
+              <p>Recherchez par université, faculté ou année d'étude et élargissez votre cercle au-delà de votre amphithéâtre.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="uc-card feature-card">
+              <div class="feature-icon"><i class="bi bi-building"></i></div>
+              <h3>Construire une communauté</h3>
+              <p>Suivez les clubs, les associations et les événements de votre campus. Une communauté, mille opportunités.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== À propos =========================== -->
+    <section id="a-propos" class="section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img class="about-image" src="assets/images/illustrations/register-illustration.jpg" alt="Illustration d'étudiants réunis autour d'un chapeau de graduation" loading="lazy">
+          </div>
+          <div class="col-lg-6">
+            <div class="section-head left">
+              <span class="section-eyebrow">À propos</span>
+              <h2 class="section-title">Notre mission : aucun étudiant ne devrait apprendre seul</h2>
+              <p class="section-text">UniConnect est né d'un constat simple : les meilleures idées naissent souvent d'une conversation entre deux étudiants. Notre plateforme leur offre un espace dédié pour se rencontrer, mutualiser leurs connaissances et donner de la visibilité aux initiatives de leurs universités.</p>
+            </div>
+            <ul class="about-list">
+              <li><i class="bi bi-check-circle-fill"></i><span>Un espace réservé aux étudiants, pensé pour l'entraide et le respect.</span></li>
+              <li><i class="bi bi-check-circle-fill"></i><span>Des profils enrichis : université, faculté, année d'étude et centres d'intérêt.</span></li>
+              <li><i class="bi bi-check-circle-fill"></i><span>Une modération active pour garantir des échanges de qualité.</span></li>
+            </ul>
+            <div class="about-metrics">
+              <div><strong data-community="universities">—</strong><span>universités représentées</span></div>
+              <div><strong data-community="students">—</strong><span>étudiants inscrits</span></div>
+              <div><strong data-community="posts">—</strong><span>publications partagées</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= Appel à l'action ========================= -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Prêt à rejoindre votre communauté ?</h2>
+            <p>Créez votre compte en moins d'une minute et retrouvez vos camarades sur UniConnect.</p>
+          </div>
+          <a class="btn btn-white btn-lg" href="register.html">Créer un compte <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Contact ============================ -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">Une question, une suggestion ?</h2>
+          <p class="section-text">L'équipe UniConnect vous répond rapidement. Écrivez-nous ou passez nous voir sur le campus.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="row g-4">
+              <div class="col-12" data-site-block hidden>
+                <div class="uc-card contact-info-card">
+                  <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                  <div><h3>E-mail</h3><p data-site-email></p></div>
+                </div>
+              </div>
+              <div class="col-12" data-site-block hidden>
+                <div class="uc-card contact-info-card">
+                  <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+                  <div><h3>Téléphone</h3><p data-site-phone></p></div>
+                </div>
+              </div>
+              <div class="col-12" data-site-block hidden>
+                <div class="uc-card contact-info-card">
+                  <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+                  <div><h3>Adresse</h3><p class="pre-line" data-site-address></p></div>
+                </div>
+              </div>
+              <div class="col-12" data-site-block hidden>
+                <div class="uc-card contact-info-card">
+                  <div class="contact-icon"><i class="bi bi-clock"></i></div>
+                  <div><h3>Horaires</h3><p class="pre-line" data-site-hours></p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="uc-card uc-card-body p-4 p-lg-5">
+              <h2 class="h3 mb-1">Écrivez-nous</h2>
+              <p class="text-muted-uc mb-4">Nous vous répondons sous 48 h ouvrées.</p>
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="contactName">Nom complet</label>
+                    <div class="icon-field">
+                      <i class="bi bi-person icon-field-icon"></i>
+                      <input class="form-control" type="text" id="contactName" name="name" placeholder="Votre nom" autocomplete="name" required maxlength="100" data-label="Nom complet">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="contactEmail">Adresse e-mail</label>
+                    <div class="icon-field">
+                      <i class="bi bi-envelope icon-field-icon"></i>
+                      <input class="form-control" type="email" id="contactEmail" name="email" placeholder="vous@universite.cd" autocomplete="email" required data-label="Adresse e-mail">
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contactSubject">Sujet</label>
+                    <select class="form-select" id="contactSubject" name="subject">
+                      <option>Question générale</option>
+                      <option>Partenariat universitaire</option>
+                      <option>Signaler un problème</option>
+                      <option>Autre</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contactMessage">Message</label>
+                    <textarea class="form-control" id="contactMessage" name="message" rows="4" placeholder="Votre message…" required minlength="10" maxlength="3000" data-label="Message"></textarea>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <button class="btn btn-brand" type="submit"><i class="bi bi-send"></i> Envoyer le message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================== Pied de page ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="brand-logo" href="index.html"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span></a>
+          <p class="footer-tagline">Les étudiants connectés, les idées partagées. Le réseau social qui rapproche les campus.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Liens utiles</h2>
+          <ul class="footer-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Communauté</h2>
+          <ul class="footer-links">
+            <li><a href="login.html">Se connecter</a></li>
+            <li><a href="register.html">S'inscrire</a></li>
+            <li><a href="discover.html">Découvrir des étudiants</a></li>
+            <li><a href="dashboard.html">Fil d'actualité</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="footer-title">Contact</h2>
+          <ul class="footer-links footer-contact">
+            <li data-site-block hidden><i class="bi bi-envelope"></i><span data-site-email></span></li>
+            <li data-site-block hidden><i class="bi bi-telephone"></i><span data-site-phone></span></li>
+            <li data-site-block hidden><i class="bi bi-geo-alt"></i><span class="pre-line" data-site-address></span></li>
+            <li><a href="#contact">Formulaire de contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UniConnect. Tous droits réservés.</span>
+        <span>Conçu pour les étudiants, par des étudiants.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

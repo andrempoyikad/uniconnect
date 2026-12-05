@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Découvrir des étudiants — UniConnect</title>
+  <meta name="description" content="Recherchez des étudiants par nom, université, faculté ou année d'étude sur UniConnect.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="app-page" data-requires-auth>
+  <a class="skip-link" href="#discoverMain">Aller à la recherche</a>
+
+  <!-- ======================= Barre supérieure ======================= -->
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <button class="icon-btn menu-toggle" type="button" data-toggle-sidebar="#appSidebar" aria-controls="appSidebar" aria-expanded="false" aria-label="Ouvrir le menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="brand-logo" href="dashboard.html" aria-label="UniConnect — fil d'actualité">
+        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Uni<em>Connect</em></span>
+      </a>
+
+      <nav class="app-topbar-nav" aria-label="Navigation principale">
+        <a href="dashboard.html">Accueil</a>
+        <a href="discover.html" class="active" aria-current="page">Recherche</a>
+      </nav>
+
+      <div class="app-topbar-actions">
+        <div class="dropdown">
+          <button class="icon-btn" type="button" id="notificationsToggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ouvrir les notifications">
+            <i class="bi bi-bell"></i>
+            <span class="badge-dot" data-notifications-count hidden>0</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notifications-menu" aria-labelledby="notificationsToggle">
+            <div class="dropdown-header">
+              <span>Notifications <span class="badge-soft ms-1" data-unread-label>0 non lue</span></span>
+              <button type="button" class="btn-link-uc" data-mark-all-read>Tout marquer comme lu</button>
+            </div>
+            <div class="notifications-list" data-notifications-list></div>
+            <div class="dropdown-footer"><a href="#parametres" class="fs-sm fw-semibold" data-open-modal="settings">Gérer mes notifications</a></div>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-menu-btn" type="button" id="userMenuToggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <span data-current-avatar class="avatar avatar-sm avatar-fallback" aria-hidden="true"></span>
+            <span class="user-name" data-current-name></span>
+            <i class="bi bi-chevron-down chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuToggle">
+            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Mon profil</a></li>
+            <li><a class="dropdown-item" href="discover.html"><i class="bi bi-compass"></i> Découvrir des étudiants</a></li>
+            <li><button type="button" class="dropdown-item" data-open-modal="settings"><i class="bi bi-gear"></i> Paramètres</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li data-staff-only hidden><a class="dropdown-item" href="admin.html"><i class="bi bi-shield-lock"></i> Espace administrateur</a></li>
+            <li><button type="button" class="dropdown-item danger" data-logout><i class="bi bi-box-arrow-right"></i> Déconnexion</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell app-shell-profile" id="main">
+    <!-- ======================= Colonne gauche : navigation ======================= -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Menu latéral">
+      <button type="button" class="icon-btn sm sidebar-close" data-close-sidebar aria-label="Fermer le menu"><i class="bi bi-x-lg"></i></button>
+
+      <div class="sidebar-profile">
+        <span data-current-avatar class="avatar avatar-lg avatar-ring avatar-fallback" aria-hidden="true"></span>
+        <h2 data-current-fullname></h2>
+        <p data-current-role></p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation du compte">
+        <ul>
+          <li><a href="dashboard.html"><i class="bi bi-house-door"></i> Fil d'actualité</a></li>
+          <li><a href="profile.html"><i class="bi bi-person"></i> Mon profil</a></li>
+          <li><a href="#abonnements" data-sidebar-following><i class="bi bi-people"></i> Mes abonnements <span class="badge-soft" data-following-count hidden>0</span></a></li>
+          <li><a href="#messages" data-open-modal="messages"><i class="bi bi-envelope"></i> Messages</a></li>
+          <li><a href="#notifications" data-open-notifications><i class="bi bi-bell"></i> Notifications <span class="badge-soft" data-notifications-count hidden>0</span></a></li>
+          <li class="sidebar-sep" role="separator"></li>
+          <li><a href="#parametres" data-open-modal="settings"><i class="bi bi-gear"></i> Paramètres</a></li>
+          <li><button type="button" class="danger" data-logout><i class="bi bi-box-arrow-right"></i> Déconnexion</button></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>Complétez votre profil</h3>
+        <p data-completion-label>0 % complété</p>
+        <div class="progress-uc"><div class="progress-uc-bar" data-profile-completion role="progressbar" aria-label="Complétion du profil" aria-valuemin="0" aria-valuemax="100"></div></div>
+        <a href="profile.html#modifier" class="btn btn-soft btn-sm w-100 mt-3"><i class="bi bi-pencil"></i> Modifier mon profil</a>
+      </div>
+    </aside>
+
+    <!-- ======================= Contenu principal ======================= -->
+    <main class="app-main" id="discoverMain">
+      <div class="page-header">
+        <h1>Découvrir des étudiants</h1>
+        <p>Recherchez par nom, identifiant, université ou filière et élargissez votre réseau.</p>
+      </div>
+
+      <section class="uc-card filters-card" aria-label="Recherche et filtres">
+        <div class="search-field">
+          <i class="bi bi-search icon-field-icon" aria-hidden="true"></i>
+          <label class="visually-hidden" for="discoverSearch">Rechercher un étudiant</label>
+          <input class="form-control" type="search" id="discoverSearch" placeholder="Rechercher un étudiant, une université, une filière…" autocomplete="off">
+          <button type="button" class="icon-btn sm search-clear" data-clear-search aria-label="Effacer la recherche" hidden><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="filters-row">
+          <label class="visually-hidden" for="filterUniversity">Filtrer par université</label>
+          <select class="form-select" id="filterUniversity">
+            <option value="">Toutes les universités</option>
+          </select>
+          <label class="visually-hidden" for="filterFaculty">Filtrer par faculté</label>
+          <select class="form-select" id="filterFaculty">
+            <option value="">Toutes les facultés</option>
+          </select>
+          <label class="visually-hidden" for="filterYear">Filtrer par année d'étude</label>
+          <select class="form-select" id="filterYear">
+            <option value="">Toutes les années</option>
+          </select>
+          <button type="button" class="filter-chip" data-filter-following aria-pressed="false"><i class="bi bi-people"></i> Mes abonnements</button>
+          <button type="button" class="btn btn-link-uc" data-reset-filters><i class="bi bi-arrow-counterclockwise"></i> Réinitialiser</button>
+        </div>
+        <p class="results-count" data-results-count aria-live="polite">Chargement des étudiants…</p>
+      </section>
+
+      <!-- Grille des résultats, générée par discover.js -->
+      <div class="row g-3" data-discover-grid></div>
+
+      <div class="text-center mt-4" data-discover-pagination hidden>
+        <button type="button" class="btn btn-outline-brand" data-discover-more>Afficher plus d'étudiants</button>
+      </div>
+
+      <!-- État vide -->
+      <div class="uc-card empty-state" data-discover-empty hidden>
+        <div class="empty-state-icon"><i class="bi bi-search"></i></div>
+        <h3>Aucun étudiant trouvé</h3>
+        <p>Essayez d'autres mots-clés ou réinitialisez les filtres.</p>
+        <button type="button" class="btn btn-brand" data-reset-filters><i class="bi bi-arrow-counterclockwise"></i> Réinitialiser les filtres</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/discover.js"></script>
+</body>
+</html>

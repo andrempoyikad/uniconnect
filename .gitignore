@@ -1,0 +1,6 @@
+node_modules/
+config/config.js
+uploads/*
+!uploads/.gitkeep
+.env
+.claude/settings.local.json
