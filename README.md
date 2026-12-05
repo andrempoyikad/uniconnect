@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # UniConnect
 
 > **Les étudiants connectés, les idées partagées.**
@@ -116,3 +117,7 @@ assets/js/*.js         Un script par page
 ```powershell
 npm test
 ```
+=======
+# uniconnect
+un réseau social des étudiant pour un partage et communication assurer
+>>>>>>> 211e30b204f15acdbd67e348fbcd1037e05f7d94
